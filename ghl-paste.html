@@ -1,0 +1,1307 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;900&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>/* ============================================================
+   THE STAMPED SET — TTN Engineering
+   All selectors scoped under .ttn-page so nothing leaks into GHL.
+   ============================================================ */
+
+.ttn-page{/* Palette *//* 8px rhythm */
+  
+  --charcoal:#1E2B33;
+  --slate:#55636B;
+  --paper:#F2EFE7;
+  --card:#FDFCF9;
+  --red:#A8402C;
+  --red-dark:#8E3524;
+  /* Stamp Red is only 2.36:1 on charcoal. This lighter tonal variant is the
+     dark-surface equivalent (4.67:1) — for graphics on dark only, never body text. */
+  --red-tint:#D9694E;
+  --brass:#B08D4F;
+  --hairline:rgba(85,99,107,.28);
+  --hairline-dark:rgba(242,239,231,.18);
+
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
+  --radius:6px;
+  --maxw:1180px;
+
+  font-family:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color:var(--charcoal);
+  background:var(--paper);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+.ttn-page *, .ttn-page *::before, .ttn-page *::after{box-sizing:border-box;}
+.ttn-page p, .ttn-page h1, .ttn-page h2, .ttn-page h3, .ttn-page h4, .ttn-page ul, .ttn-page figure, .ttn-page blockquote{margin:0;}
+.ttn-page ul{list-style:none;padding:0;}
+.ttn-page img{max-width:100%;height:auto;display:block;}/* GHL's defaults are aggressive on type + color — !important only here. */
+
+.ttn-page h1, .ttn-page h2, .ttn-page h3, .ttn-page h4{
+  font-family:'Archivo',system-ui,sans-serif !important;
+  font-weight:700 !important;
+  line-height:1.12 !important;
+  letter-spacing:-.015em !important;
+  color:var(--charcoal) !important;
+}
+.ttn-page p, .ttn-page li, .ttn-page a, .ttn-page span, .ttn-page div, .ttn-page summary{
+  font-family:'Public Sans',system-ui,sans-serif !important;
+}
+.ttn-page .ttn-mono{font-family:'IBM Plex Mono',ui-monospace,monospace !important;}
+
+.ttn-page .ttn-wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--s3);padding-right:var(--s3);}
+@media(min-width:768px){.ttn-page .ttn-wrap{padding-left:var(--s5);padding-right:var(--s5);}}
+
+.ttn-page .ttn-sec{padding:var(--s6) 0;}
+@media(min-width:768px){.ttn-page .ttn-sec{padding:var(--s7) 0;}}
+
+.ttn-page .ttn-dark{background:var(--charcoal);color:var(--paper);}
+.ttn-page .ttn-dark h1, .ttn-page .ttn-dark h2, .ttn-page .ttn-dark h3, .ttn-page .ttn-dark h4{color:var(--paper) !important;}
+.ttn-page .ttn-dark p, .ttn-page .ttn-dark li{color:rgba(242,239,231,.86) !important;}
+.ttn-page .ttn-light{background:var(--paper);}/* Blueprint hairline between major sections */
+
+.ttn-page .ttn-rule{border:0;border-top:1px solid var(--hairline);margin:0;}/* ---------- Eyebrow ---------- */
+
+.ttn-page .ttn-eyebrow{
+  font-family:'IBM Plex Mono',monospace !important;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--slate) !important;margin-bottom:var(--s2) !important;
+  display:flex;align-items:center;gap:var(--s2);
+}
+.ttn-page .ttn-eyebrow::after{content:"";flex:1;height:1px;background:var(--hairline);}
+.ttn-page .ttn-dark .ttn-eyebrow{color:var(--brass) !important;}
+.ttn-page .ttn-dark .ttn-eyebrow::after{background:var(--hairline-dark);}/* ---------- Buttons ---------- */
+
+.ttn-page .ttn-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:14px var(--s4);
+  border-radius:var(--radius);border:1px solid transparent;
+  font-family:'Archivo',sans-serif !important;font-weight:700 !important;font-size:16px;
+  letter-spacing:.01em;text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+}
+.ttn-page .ttn-btn-primary{background:var(--red);color:#fff !important;}
+.ttn-page .ttn-btn-primary:hover{background:var(--red-dark);}/* On charcoal the red/dark edge is only 2.36:1 — brass outline carries the boundary. */
+
+.ttn-page .ttn-dark .ttn-btn-primary{border-color:var(--brass);}
+.ttn-page .ttn-btn-ghost{background:transparent;color:var(--charcoal) !important;border-color:var(--slate);}
+.ttn-page .ttn-btn-ghost:hover{background:rgba(85,99,107,.08);}
+.ttn-page .ttn-dark .ttn-btn-ghost{color:var(--paper) !important;border-color:rgba(242,239,231,.45);}
+.ttn-page .ttn-dark .ttn-btn-ghost:hover{background:rgba(242,239,231,.1);}
+
+.ttn-page a:focus-visible, .ttn-page button:focus-visible, .ttn-page summary:focus-visible{
+  outline:3px solid var(--brass);outline-offset:3px;border-radius:4px;
+}/* Phone link — always beside the CTA */
+
+.ttn-page .ttn-phone{
+  display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 4px;
+  font-family:'IBM Plex Mono',monospace !important;font-weight:500 !important;
+  font-size:17px;text-decoration:none;color:var(--charcoal) !important;
+}
+.ttn-page .ttn-dark .ttn-phone{color:var(--paper) !important;}
+.ttn-page .ttn-phone:hover{text-decoration:underline;text-underline-offset:4px;}/* ---------- Header ---------- */
+
+.ttn-page .ttn-header{
+  position:sticky;top:0;z-index:100;background:var(--charcoal);
+  border-bottom:1px solid var(--hairline-dark);
+}
+.ttn-page .ttn-header-in{display:flex;align-items:center;gap:var(--s3);min-height:74px;}
+.ttn-page .ttn-logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;}
+.ttn-page .ttn-logo-mark{width:38px;height:38px;flex:none;}
+.ttn-page .ttn-logo-txt{white-space:nowrap;font-family:'Archivo',sans-serif !important;font-weight:900 !important;
+  font-size:19px;color:var(--paper) !important;letter-spacing:-.02em;line-height:1;}
+.ttn-page .ttn-logo-sub{white-space:nowrap;font-family:'IBM Plex Mono',monospace !important;font-size:10px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--brass) !important;line-height:1.4;}
+
+.ttn-page .ttn-nav{display:none;gap:18px;align-items:center;}
+@media(min-width:1200px){.ttn-page .ttn-nav{display:flex;}}
+.ttn-page .ttn-nav a{
+  color:rgba(242,239,231,.82) !important;text-decoration:none;font-size:15px;font-weight:500 !important;
+  padding:10px 2px;position:relative;transition:color .18s ease;white-space:nowrap;
+}
+.ttn-page .ttn-nav a:hover{color:var(--paper) !important;}
+.ttn-page .ttn-nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;
+  background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .18s ease;}
+.ttn-page .ttn-nav a:hover::after{transform:scaleX(1);}
+
+.ttn-page .ttn-header-cta{display:none;align-items:center;gap:var(--s2);}
+@media(min-width:1200px){.ttn-page .ttn-header-cta{display:flex;}}
+.ttn-page .ttn-header-cta .ttn-btn{min-height:46px;padding:11px 22px;font-size:15px;}
+.ttn-page .ttn-header-cta .ttn-phone{min-height:46px;font-size:16px;}/* Mobile nav — pure CSS, no JS */
+
+.ttn-page .ttn-navtoggle{display:none;}
+.ttn-page .ttn-burger{
+  display:flex;align-items:center;justify-content:center;
+  width:48px;height:48px;flex:none;cursor:pointer;border-radius:var(--radius);
+  border:1px solid rgba(242,239,231,.3);
+}
+@media(min-width:1200px){.ttn-page .ttn-burger{display:none;}}
+.ttn-page .ttn-burger span{display:block;width:20px;height:2px;background:var(--paper);position:relative;}
+.ttn-page .ttn-burger span::before, .ttn-page .ttn-burger span::after{
+  content:"";position:absolute;left:0;width:20px;height:2px;background:var(--paper);transition:transform .2s ease;}
+.ttn-page .ttn-burger span::before{top:-6px;} .ttn-page .ttn-burger span::after{top:6px;}
+.ttn-page .ttn-mobilenav{display:none;padding:0 0 var(--s3);border-top:1px solid var(--hairline-dark);}
+.ttn-page .ttn-navtoggle:checked ~ .ttn-mobilenav{display:block;}
+.ttn-page .ttn-mobilenav a{
+  display:block;padding:15px 0;min-height:48px;color:rgba(242,239,231,.9) !important;
+  text-decoration:none;font-weight:500 !important;border-bottom:1px solid var(--hairline-dark);}
+.ttn-page .ttn-mobilenav .ttn-btn{width:100%;margin-top:var(--s3);}/* ---------- Hero ---------- */
+
+.ttn-page .ttn-hero{position:relative;overflow:hidden;background:var(--charcoal);}
+.ttn-page .ttn-hero-grid{
+  position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:linear-gradient(rgba(242,239,231,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(242,239,231,.05) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+.ttn-page .ttn-hero-in{position:relative;padding-top:var(--s6);padding-bottom:var(--s6);}
+@media(min-width:768px){.ttn-page .ttn-hero-in{padding-top:var(--s7);padding-bottom:var(--s7);}}
+.ttn-page .ttn-hero-cols{display:grid;gap:var(--s5);align-items:center;}
+@media(min-width:1024px){.ttn-page .ttn-hero-cols{grid-template-columns:1.2fr .8fr;gap:var(--s6);}}
+.ttn-page .ttn-hero h1{font-size:clamp(34px,5.6vw,60px);font-weight:900 !important;max-width:16ch;}
+.ttn-page .ttn-hero-lede{
+  font-size:clamp(17px,2vw,20px);max-width:52ch;margin-top:var(--s3) !important;
+  color:rgba(242,239,231,.84) !important;
+}
+.ttn-page .ttn-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s5);}
+.ttn-page .ttn-hero-note{
+  margin-top:var(--s3) !important;font-size:14px;color:rgba(242,239,231,.6) !important;
+  font-family:'IBM Plex Mono',monospace !important;
+}
+/* ---------- Trust bar ---------- */
+
+.ttn-page .ttn-trust{background:var(--card);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);}
+.ttn-page .ttn-trust-in{display:grid;grid-template-columns:repeat(2,1fr);}
+@media(min-width:900px){.ttn-page .ttn-trust-in{grid-template-columns:repeat(4,1fr);}}
+.ttn-page .ttn-trust-item{
+  padding:var(--s4) var(--s3);text-align:center;
+  border-right:1px solid var(--hairline);border-bottom:1px solid var(--hairline);
+}
+@media(min-width:900px){
+  .ttn-page .ttn-trust-item{border-bottom:0;}
+  .ttn-page .ttn-trust-item:last-child{border-right:0;}
+}
+@media(max-width:899px){.ttn-page .ttn-trust-item:nth-child(2n){border-right:0;}}
+.ttn-page .ttn-trust-num{
+  font-family:'Archivo',sans-serif !important;font-weight:900 !important;
+  font-size:clamp(28px,4vw,38px);color:var(--red) !important;line-height:1;display:block;
+}
+.ttn-page .ttn-trust-lbl{
+  font-family:'IBM Plex Mono',monospace !important;font-size:12px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--slate) !important;margin-top:10px !important;display:block;
+}
+.ttn-page .ttn-trust-icon{width:34px;height:34px;margin:0 auto 10px;color:var(--brass);}/* ---------- Generic section heads ---------- */
+
+.ttn-page .ttn-head{max-width:64ch;margin-bottom:var(--s5);}
+.ttn-page .ttn-head h2{font-size:clamp(27px,3.6vw,42px);}
+.ttn-page .ttn-head p{margin-top:var(--s2) !important;font-size:17px;color:var(--slate) !important;max-width:60ch;}
+.ttn-page .ttn-dark .ttn-head p{color:rgba(242,239,231,.78) !important;}/* ---------- Problem ---------- */
+
+.ttn-page .ttn-problem-grid{display:grid;gap:var(--s3);}
+@media(min-width:768px){.ttn-page .ttn-problem-grid{grid-template-columns:repeat(3,1fr);}}
+.ttn-page .ttn-problem-card{
+  background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);
+  padding:var(--s4);border-top:3px solid var(--red);
+}
+.ttn-page .ttn-problem-card h3{font-size:18px;margin-bottom:10px !important;}
+.ttn-page .ttn-problem-card p{font-size:15px;color:var(--slate) !important;}/* ---------- Services ---------- */
+
+.ttn-page .ttn-svc-grid{display:grid;gap:var(--s3);}
+@media(min-width:768px){.ttn-page .ttn-svc-grid{grid-template-columns:repeat(2,1fr);}}
+.ttn-page .ttn-svc{
+  display:block;text-decoration:none;padding:var(--s4);
+  background:rgba(242,239,231,.04);border:1px solid var(--hairline-dark);border-radius:var(--radius);
+  transition:background-color .2s ease,border-color .2s ease;
+}
+.ttn-page .ttn-svc:hover{background:rgba(242,239,231,.09);border-color:var(--brass);}
+.ttn-page .ttn-svc-icon{width:36px;height:36px;color:var(--brass);margin-bottom:var(--s3);}
+.ttn-page .ttn-svc h3{font-size:21px;color:var(--paper) !important;}
+.ttn-page .ttn-svc p{font-size:15px;margin-top:10px !important;color:rgba(242,239,231,.72) !important;}
+.ttn-page .ttn-svc-link{
+  display:inline-flex;align-items:center;gap:8px;margin-top:var(--s3);
+  font-family:'IBM Plex Mono',monospace !important;font-size:13px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--brass) !important;
+}
+.ttn-page .ttn-svc:hover .ttn-svc-link{text-decoration:underline;text-underline-offset:4px;}/* ---------- Who we serve ---------- */
+
+.ttn-page .ttn-paths{display:grid;gap:var(--s3);}
+@media(min-width:768px){.ttn-page .ttn-paths{grid-template-columns:1fr 1fr;}}
+.ttn-page .ttn-path{
+  background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);
+  padding:var(--s5) var(--s4);display:flex;flex-direction:column;
+}
+.ttn-page .ttn-path h3{font-size:clamp(21px,2.6vw,27px);}
+.ttn-page .ttn-path-lede{margin-top:12px !important;color:var(--slate) !important;font-size:16px;}
+.ttn-page .ttn-path ul{margin:var(--s3) 0 var(--s4) !important;}
+.ttn-page .ttn-path li{
+  display:flex;gap:12px;align-items:flex-start;padding:9px 0;font-size:15px;
+  border-bottom:1px solid var(--hairline);
+}
+.ttn-page .ttn-path li:last-child{border-bottom:0;}
+.ttn-page .ttn-check{width:19px;height:19px;flex:none;color:var(--red);margin-top:3px;}
+.ttn-page .ttn-path .ttn-btn{margin-top:auto;align-self:flex-start;}/* ---------- Process ---------- */
+
+.ttn-page .ttn-steps{display:grid;gap:var(--s4);counter-reset:step;}
+@media(min-width:768px){.ttn-page .ttn-steps{grid-template-columns:repeat(3,1fr);gap:var(--s3);}}
+.ttn-page .ttn-step{padding-top:var(--s3);border-top:2px solid var(--charcoal);}
+.ttn-page .ttn-step-n{
+  font-family:'IBM Plex Mono',monospace !important;font-size:13px;letter-spacing:.14em;
+  color:var(--red) !important;display:block;margin-bottom:12px !important;font-weight:500 !important;
+}
+.ttn-page .ttn-step h3{font-size:19px;margin-bottom:8px !important;}
+.ttn-page .ttn-step p{font-size:15px;color:var(--slate) !important;}/* ---------- Testimonials ---------- */
+
+.ttn-page .ttn-quotes{display:grid;gap:var(--s3);}
+@media(min-width:700px){.ttn-page .ttn-quotes{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1080px){.ttn-page .ttn-quotes{grid-template-columns:repeat(3,1fr);}}
+.ttn-page .ttn-dark .ttn-quote,.ttn-page .ttn-dark .ttn-quote span{color:var(--charcoal) !important;}
+.ttn-page .ttn-dark .ttn-quote .ttn-q-meta{color:var(--slate) !important;}
+.ttn-page .ttn-quote{
+  background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);
+  padding:var(--s4);display:flex;flex-direction:column;
+}
+.ttn-page .ttn-quote-mark{width:26px;height:26px;color:var(--brass);margin-bottom:var(--s2);}
+.ttn-page .ttn-quote blockquote{font-size:16px;color:var(--charcoal) !important;flex:1;}
+.ttn-page .ttn-quote figcaption{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--hairline);}
+.ttn-page .ttn-q-name{font-family:'Archivo',sans-serif !important;font-weight:700 !important;font-size:15px;display:block;color:var(--charcoal) !important;}
+.ttn-page .ttn-q-meta{
+  font-family:'IBM Plex Mono',monospace !important;font-size:12px;color:var(--slate) !important;
+  letter-spacing:.04em;display:block;margin-top:4px;
+}
+.ttn-page .ttn-quotes-more{margin-top:var(--s5);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;}/* ---------- Projects ---------- */
+
+.ttn-page .ttn-proj{display:grid;gap:var(--s3);}
+@media(min-width:768px){.ttn-page .ttn-proj{grid-template-columns:repeat(3,1fr);}}
+.ttn-page .ttn-proj-card{
+  border:1px solid var(--hairline-dark);border-radius:var(--radius);overflow:hidden;
+  background:rgba(242,239,231,.04);display:flex;flex-direction:column;
+}
+.ttn-page .ttn-proj-img{
+  aspect-ratio:4/3;background:rgba(242,239,231,.07);
+  display:flex;align-items:center;justify-content:center;
+  border-bottom:1px solid var(--hairline-dark);
+}
+/* Drafted stand-in artwork. Deliberately a drawing, not a photograph, so it can
+   never read as a claimed job photo. Swap each for real photography when shot. */
+.ttn-page .ttn-draft{width:100%;height:100%;display:block;}
+.ttn-page .ttn-draft-grid path{stroke:rgba(242,239,231,.07);stroke-width:1;}
+.ttn-page .ttn-draft-ln{stroke:var(--brass);stroke-width:2;stroke-linejoin:round;}
+.ttn-page .ttn-draft-stud path{stroke:rgba(176,141,79,.45);stroke-width:1.2;}
+.ttn-page .ttn-draft-ridge{stroke:var(--paper);stroke-width:2;stroke-linejoin:round;}
+.ttn-page .ttn-draft-pier circle{stroke:var(--paper);stroke-width:1.6;}
+.ttn-page .ttn-draft-crack{stroke:var(--red-tint);stroke-width:2.2;stroke-linecap:round;}
+.ttn-page .ttn-draft-water path{stroke:var(--red-tint);stroke-width:1.6;stroke-linecap:round;}
+.ttn-page .ttn-draft-dim{stroke:rgba(242,239,231,.35);stroke-width:1;}
+.ttn-page .ttn-draft-txt{fill:rgba(242,239,231,.5);font-family:'IBM Plex Mono',monospace;
+  font-size:11px;letter-spacing:1.5px;}
+.ttn-page .ttn-proj-img{padding:var(--s2);}
+
+.ttn-page .ttn-proj-body{padding:var(--s3) var(--s4) var(--s4);}
+.ttn-page .ttn-proj-tag{
+  font-family:'IBM Plex Mono',monospace !important;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--brass) !important;display:block;margin-bottom:10px !important;
+}
+.ttn-page .ttn-proj-body h3{font-size:18px;color:var(--paper) !important;}
+.ttn-page .ttn-proj-body p{font-size:14px;margin-top:8px !important;color:rgba(242,239,231,.7) !important;}/* ---------- About Tom ---------- */
+
+.ttn-page .ttn-about{position:relative;overflow:hidden;}
+.ttn-page .ttn-about-seal{
+  position:absolute;right:-70px;top:50%;transform:translateY(-50%);
+  width:440px;opacity:.05;pointer-events:none;color:var(--charcoal);display:none;
+}
+@media(min-width:1024px){.ttn-page .ttn-about-seal{display:block;}}
+.ttn-page .ttn-about-in{position:relative;display:grid;gap:var(--s5);}
+@media(min-width:900px){.ttn-page .ttn-about-in{grid-template-columns:.85fr 1.15fr;gap:var(--s6);align-items:start;}}
+.ttn-page .ttn-about-photo{
+  aspect-ratio:4/5;background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);
+  display:flex;align-items:center;justify-content:center;
+}
+.ttn-page .ttn-about-photo{position:relative;overflow:hidden;}
+.ttn-page .ttn-about-img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius);}
+.ttn-page .ttn-photo-marks{position:absolute;inset:0;width:100%;height:100%;}
+.ttn-page .ttn-photo-corner{stroke:var(--brass);stroke-width:1.4;}
+.ttn-page .ttn-about h2{font-size:clamp(27px,3.6vw,40px);}
+.ttn-page .ttn-about-cred{
+  font-family:'IBM Plex Mono',monospace !important;font-size:14px;color:var(--red) !important;
+  margin-top:var(--s2) !important;letter-spacing:.02em;
+}
+.ttn-page .ttn-about-in p+p{margin-top:var(--s3) !important;}
+.ttn-page .ttn-about-body p{font-size:16.5px;color:var(--slate) !important;max-width:62ch;}
+.ttn-page .ttn-creds{margin-top:var(--s4) !important;border-top:1px solid var(--hairline);}
+.ttn-page .ttn-creds li{
+  display:flex;gap:var(--s3);padding:13px 0;border-bottom:1px solid var(--hairline);
+  font-size:15px;align-items:baseline;
+}
+.ttn-page .ttn-creds b{
+  font-family:'IBM Plex Mono',monospace !important;font-weight:500 !important;font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--slate) !important;flex:none;width:118px;
+}/* ---------- FAQ (native details — no JS) ---------- */
+
+.ttn-page .ttn-faq{max-width:820px;margin:0 auto;border-top:1px solid var(--hairline);}
+.ttn-page .ttn-faq details{border-bottom:1px solid var(--hairline);}
+.ttn-page .ttn-faq summary{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
+  padding:var(--s3) 0;min-height:56px;cursor:pointer;list-style:none;
+  font-family:'Archivo',sans-serif !important;font-weight:700 !important;font-size:17px;
+}
+.ttn-page .ttn-faq summary::-webkit-details-marker{display:none;}
+.ttn-page .ttn-faq summary:hover{color:var(--red) !important;}
+.ttn-page .ttn-faq-plus{width:20px;height:20px;flex:none;color:var(--red);transition:transform .2s ease;}
+.ttn-page .ttn-faq details[open] .ttn-faq-plus{transform:rotate(45deg);}
+.ttn-page .ttn-faq-a{padding:0 0 var(--s3);}
+.ttn-page .ttn-faq-a p{color:var(--slate) !important;font-size:16px;max-width:70ch;}
+.ttn-page .ttn-faq-a p+p{margin-top:12px !important;}/* ---------- Final CTA ---------- */
+
+/* ---------- Footer ---------- */
+
+.ttn-page .ttn-footer{background:var(--charcoal);border-top:1px solid var(--hairline-dark);padding:var(--s6) 0 var(--s4);}
+.ttn-page .ttn-foot-grid{display:grid;gap:var(--s5);}
+@media(min-width:768px){.ttn-page .ttn-foot-grid{grid-template-columns:1.4fr 1fr 1fr;gap:var(--s6);}}
+.ttn-page .ttn-foot-h{
+  font-family:'IBM Plex Mono',monospace !important;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--brass) !important;margin-bottom:var(--s3) !important;display:block;
+}
+.ttn-page .ttn-footer p, .ttn-page .ttn-footer li{color:rgba(242,239,231,.74) !important;font-size:15px;}
+.ttn-page .ttn-footer a{color:rgba(242,239,231,.74) !important;text-decoration:none;}
+.ttn-page .ttn-footer p a{text-decoration:underline;text-underline-offset:3px;}
+.ttn-page .ttn-footer a:hover{color:var(--paper) !important;text-decoration:underline;text-underline-offset:4px;}
+.ttn-page .ttn-foot-links li{padding:7px 0;}
+.ttn-page .ttn-foot-links a{display:inline-block;min-height:30px;padding:4px 0;}
+.ttn-page .ttn-foot-seal{display:flex;gap:14px;align-items:center;margin-top:var(--s3);}
+.ttn-page .ttn-foot-seal svg{width:44px;height:44px;flex:none;color:var(--brass);}
+.ttn-page .ttn-foot-bottom{
+  margin-top:var(--s6);padding-top:var(--s3);border-top:1px solid var(--hairline-dark);
+  display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);justify-content:space-between;
+}
+.ttn-page .ttn-foot-bottom p{font-size:13px;color:rgba(242,239,231,.55) !important;}/* ---------- Hero field photo, drafted frame (drawing archived in assets/hero-sheet-drawing.html) ---------- */
+
+.ttn-page .ttn-hero-photo{display:none;margin:0;}
+@media(min-width:1024px){.ttn-page .ttn-hero-photo{display:block;justify-self:end;width:100%;max-width:440px;}}
+.ttn-page .ttn-hero-photo-in{position:relative;border:1px solid var(--brass);padding:10px;background:rgba(242,239,231,.03);}
+.ttn-page .ttn-hero-photo-in img{display:block;width:100%;height:auto;}
+.ttn-page .ttn-hero-marks{position:absolute;left:18px;top:18px;width:calc(100% - 36px);height:calc(100% - 36px);pointer-events:none;}
+.ttn-page .ttn-hero-cap{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);
+  border:1px solid var(--brass);border-top:0;padding:10px 14px;
+  font-family:'IBM Plex Mono',monospace !important;font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--brass) !important;}
+.ttn-page .ttn-hero-cap span{color:rgba(242,239,231,.55) !important;font-family:inherit !important;}/* ---------- Evidence / Resolution photo registers ---------- */
+
+.ttn-page .ttn-ev img{filter:grayscale(1) contrast(1.05);}/* ---------- Evidence / Resolution figure pair (light surface inks) ---------- */
+
+.ttn-page .ttn-figs{display:grid;gap:var(--s3);margin-top:var(--s5);}
+@media(min-width:768px){.ttn-page .ttn-figs{grid-template-columns:1fr 1fr;}}
+.ttn-page .ttn-fig{background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);padding:var(--s3);}
+.ttn-page .ttn-fig img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover;}
+.ttn-page .ttn-fig-cap{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-top:var(--s2) !important;padding-top:var(--s2);border-top:1px solid var(--hairline);
+  font-family:'IBM Plex Mono',monospace !important;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate) !important;}
+.ttn-page .ttn-fig-cap b{color:var(--red) !important;font-weight:500 !important;font-family:inherit !important;flex:none;}
+.ttn-page .ttn-fig-cap-res b{color:#8A6A33 !important;}/* ---------- Field record gallery (dark section) ---------- */
+
+.ttn-page .ttn-record{display:grid;gap:var(--s3);margin-bottom:var(--s5);}
+@media(min-width:560px){.ttn-page .ttn-record{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1024px){.ttn-page .ttn-record{grid-template-columns:repeat(4,1fr);}}
+.ttn-page .ttn-pair{border:1px solid var(--hairline-dark);border-radius:var(--radius);overflow:hidden;background:rgba(242,239,231,.04);}
+.ttn-page .ttn-pair figure{margin:0;}
+.ttn-page .ttn-pair img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover;}
+.ttn-page .ttn-rec-lbl{display:flex;align-items:baseline;gap:8px;padding:9px 12px;
+  border-top:1px solid var(--hairline-dark);border-bottom:1px solid var(--hairline-dark);
+  font-family:'IBM Plex Mono',monospace !important;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;}
+.ttn-page .ttn-rec-lbl b{font-family:inherit !important;font-weight:500 !important;flex:none;}
+.ttn-page .ttn-rec-ev b{color:var(--red-tint) !important;}
+.ttn-page .ttn-rec-res b{color:var(--brass) !important;}
+.ttn-page .ttn-rec-lbl span{color:rgba(242,239,231,.6) !important;font-family:inherit !important;}
+.ttn-page .ttn-pair .ttn-rec-lbl:last-child{border-bottom:0;}/* ---------- Realtors & Lenders band ---------- */
+
+.ttn-page .ttn-sec-slim{padding:var(--s5) 0;}
+@media(min-width:768px){.ttn-page .ttn-sec-slim{padding:var(--s6) 0;}}
+.ttn-page .ttn-band{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s5);align-items:center;justify-content:space-between;}
+.ttn-page .ttn-band h2{font-size:clamp(23px,2.8vw,32px);max-width:24ch;}
+.ttn-page .ttn-band>div>p:last-child{margin-top:10px !important;color:var(--slate) !important;font-size:16px;max-width:54ch;}
+.ttn-page .ttn-band-act{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;}/* ---------- Scroll reveal (JS-added, progressive; no-JS = fully visible) ---------- */
+
+.ttn-page .ttn-rv{opacity:.001;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;}
+.ttn-page .ttn-rv.ttn-in{opacity:1;transform:none;}
+@media(prefers-reduced-motion:reduce){.ttn-page .ttn-rv{opacity:1;transform:none;}}/* ---------- Final CTA layout + lead form ---------- */
+
+.ttn-page .ttn-final-grid{display:grid;gap:var(--s5);text-align:left;align-items:center;}
+@media(min-width:1024px){.ttn-page .ttn-final-grid{grid-template-columns:1.05fr .95fr;gap:var(--s6);}}
+.ttn-page .ttn-final-copy h2{font-size:clamp(30px,4.4vw,50px);max-width:16ch;}
+.ttn-page .ttn-final-copy>p{margin-top:var(--s3) !important;font-size:18px;max-width:48ch;color:rgba(242,239,231,.84) !important;}
+.ttn-page .ttn-final-call{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s4);}
+.ttn-page .ttn-final-note{margin-top:var(--s2) !important;font-size:14px;color:rgba(242,239,231,.6) !important;font-family:'IBM Plex Mono',monospace !important;}
+.ttn-page .ttn-form-card{background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);padding:var(--s4);border-top:3px solid var(--red);}
+.ttn-page .ttn-form-card h3{font-size:21px;color:var(--charcoal) !important;}
+/* .ttn-form-card sits on a dark section — the extra class outranks `.ttn-dark p`. */
+.ttn-page .ttn-form-card .ttn-form-sub{font-size:14.5px;color:var(--slate) !important;margin-top:6px !important;}
+.ttn-page .ttn-field{margin-top:var(--s3);}
+.ttn-page .ttn-field label{display:block;font-family:'Archivo',sans-serif !important;font-weight:700 !important;font-size:14px;color:var(--charcoal) !important;margin-bottom:8px;}
+.ttn-page .ttn-req{color:var(--red) !important;}
+.ttn-page .ttn-opt{font-family:'IBM Plex Mono',monospace !important;font-weight:400 !important;font-size:10.5px;color:var(--slate) !important;letter-spacing:.08em;text-transform:uppercase;margin-left:6px;}
+.ttn-page .ttn-input{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--slate);border-radius:var(--radius);background:#fff;
+  color:var(--charcoal);font-family:'Public Sans',system-ui,sans-serif !important;font-size:16px;}
+.ttn-page .ttn-input:focus{outline:3px solid var(--brass);outline-offset:1px;border-color:var(--charcoal);}
+.ttn-page select.ttn-input{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:42px;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231E2B33' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 15px center;}
+.ttn-page .ttn-form-card .ttn-btn{width:100%;margin-top:var(--s3);}
+.ttn-page .ttn-form-card .ttn-callback{margin-top:12px !important;font-family:'IBM Plex Mono',monospace !important;font-size:12.5px;letter-spacing:.03em;
+  color:var(--slate) !important;display:flex;align-items:center;justify-content:center;gap:8px;}
+.ttn-page .ttn-form-card .ttn-callback svg{width:15px;height:15px;flex:none;color:var(--brass);}
+.ttn-page .ttn-form-proof{display:flex;gap:12px;margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--hairline);align-items:flex-start;}
+.ttn-page .ttn-form-proof svg{width:20px;height:20px;flex:none;color:var(--brass);margin-top:1px;}
+.ttn-page .ttn-form-proof p{font-size:13.5px;color:var(--slate) !important;line-height:1.5;}
+.ttn-page .ttn-form-proof b{color:var(--charcoal) !important;}/* ---------- Mobile sticky CTA bar ---------- */
+
+.ttn-page .ttn-sticky{position:fixed;left:0;right:0;bottom:0;z-index:120;display:flex;gap:10px;align-items:center;
+  background:var(--charcoal);border-top:1px solid var(--brass);
+  padding:10px var(--s2) calc(10px + env(safe-area-inset-bottom));
+  transition:transform .25s ease;}
+@media(min-width:768px){.ttn-page .ttn-sticky{display:none;}}
+.ttn-page .ttn-sticky .ttn-phone{min-height:48px;font-size:15px;flex:none;padding:10px 8px;color:var(--paper) !important;}
+.ttn-page .ttn-sticky .ttn-btn{flex:1;min-height:48px;padding:10px 16px;font-size:15px;}
+.ttn-page .ttn-sticky-hide{transform:translateY(110%);}
+@media(max-width:767px){.ttn-page{padding-bottom:76px;}}/* ---------- Skip link ---------- */
+
+.ttn-page .ttn-skip{
+  position:absolute;left:8px;top:8px;clip-path:inset(50%);background:var(--red);color:#fff !important;
+  padding:14px var(--s3);z-index:200;border-radius:0 0 var(--radius) 0;font-weight:600 !important;
+}
+.ttn-page .ttn-skip:focus{clip-path:none;}/* ---------- Motion ---------- */
+
+@media(prefers-reduced-motion:reduce){
+  .ttn-page *, .ttn-page *::before, .ttn-page *::after{
+    animation-duration:.001ms !important;transition-duration:.001ms !important;
+  }
+}
+</style>
+
+<div class="ttn-page">
+
+  <a class="ttn-skip" href="#ttn-main">Skip to main content</a>
+
+  <header class="ttn-header">
+    <div class="ttn-wrap">
+      <input type="checkbox" id="ttn-nav-toggle" class="ttn-navtoggle" hidden>
+      <div class="ttn-header-in">
+        <a class="ttn-logo" href="/" aria-label="TTN Engineering, PLLC — home">
+          <svg class="ttn-logo-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <circle cx="22" cy="22" r="20.5" stroke="#B08D4F" stroke-width="1.5"/>
+            <circle cx="22" cy="22" r="16" stroke="#B08D4F" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M14 27l8-13 8 13H14z" stroke="#F2EFE7" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M17.5 27h9" stroke="#F2EFE7" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>
+            <span class="ttn-logo-txt">TTN ENGINEERING</span><br>
+            <span class="ttn-logo-sub">Structural &amp; Forensic · PLLC</span>
+          </span>
+        </a>
+
+        <nav class="ttn-nav" aria-label="Primary">
+          <a href="/services/foundation-evaluations">Foundation Evaluations</a>
+          <a href="/services">Services</a>
+          <a href="/real-estate-partners">Realtors &amp; Lenders</a>
+          <a href="/about">About Tom</a>
+          <a href="/reviews">Reviews</a>
+          <a href="/faq">FAQ</a>
+        </nav>
+
+        <div class="ttn-header-cta">
+          <a class="ttn-phone" href="tel:+12147139900">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/>
+            </svg>
+            214-713-9900
+          </a>
+          <a class="ttn-btn ttn-btn-primary" href="#ttn-contact">Talk to Tom</a>
+        </div>
+
+        <label class="ttn-burger" for="ttn-nav-toggle" aria-label="Open menu"><span></span></label>
+      </div>
+
+      <div class="ttn-mobilenav">
+        <a href="/services/foundation-evaluations">Foundation Evaluations</a>
+        <a href="/services">Services</a>
+        <a href="/real-estate-partners">Realtors &amp; Lenders</a>
+        <a href="/about">About Tom</a>
+        <a href="/reviews">Reviews</a>
+        <a href="/faq">FAQ</a>
+        <a href="tel:+12147139900">214-713-9900</a>
+        <a class="ttn-btn ttn-btn-primary" href="#ttn-contact">Talk to Tom</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="ttn-main">
+
+    <section class="ttn-hero ttn-dark">
+      <div class="ttn-hero-grid" aria-hidden="true"></div>
+      <div class="ttn-wrap ttn-hero-in">
+        <div class="ttn-hero-cols">
+          <div>
+            <p class="ttn-eyebrow">Dallas–Fort Worth · Licensed Texas PE</p>
+            <h1>A straight answer on your foundation this week. Not next month.</h1>
+            <p class="ttn-hero-lede">
+              TTN Engineering is Tam “Tom” Nguyen, P.E. — 28 years, more than 10,000 structural
+              framing and foundation inspections, and a stamped report your realtor, buyer, and
+              lender will accept.
+            </p>
+            <div class="ttn-hero-actions">
+              <a class="ttn-btn ttn-btn-primary" href="#ttn-contact">Talk to Tom</a>
+              <a class="ttn-phone" href="tel:+12147139900">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/>
+                </svg>
+                214-713-9900
+              </a>
+            </div>
+            <p class="ttn-hero-note">Tom answers the phone. Not a call center.</p>
+          </div>
+
+          <figure class="ttn-hero-photo">
+            <div class="ttn-hero-photo-in">
+              <img src="https://REPLACE-WITH-GHL-MEDIA-URL/hero-onsite.jpg" width="1448" height="1086" fetchpriority="high" decoding="async"
+                   alt="Tam “Tom” Nguyen, P.E., checking a foundation wall with a level and recording readings on a tablet at a DFW home.">
+              <svg class="ttn-hero-marks" viewBox="0 0 100 75" fill="none" aria-hidden="true">
+                <path d="M4 11V4h7M89 4h7v7M96 64v7h-7M11 71H4v-7" class="ttn-photo-corner"/>
+              </svg>
+            </div>
+            <figcaption class="ttn-hero-cap">Field inspection · TTN Engineering<span>DFW, TX</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="ttn-trust" aria-label="Credentials and track record">
+      <div class="ttn-wrap" style="padding-left:0;padding-right:0;">
+        <div class="ttn-trust-in">
+          <div class="ttn-trust-item">
+            
+            <svg class="ttn-trust-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" aria-hidden="true">
+              <circle cx="22" cy="22" r="20" stroke-width="1.6"/>
+              <circle cx="22" cy="22" r="15.5" stroke-width="1" stroke-dasharray="3 3"/>
+              <path d="M14 27l8-13 8 13H14z" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M17.5 27h9" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="ttn-trust-num ttn-mono" style="font-size:20px;">Texas P.E.</span>
+            <span class="ttn-trust-lbl">Licensed Professional Engineer</span>
+          </div>
+          <div class="ttn-trust-item">
+            <svg class="ttn-trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M9 11l2.5 2.5L16 8"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span class="ttn-trust-num ttn-mono" style="font-size:20px;">PTI Level 2</span>
+            <span class="ttn-trust-lbl">Unbonded PT Inspector</span>
+          </div>
+          <div class="ttn-trust-item">
+            <span class="ttn-trust-num">28</span>
+            <span class="ttn-trust-lbl">Years in practice</span>
+          </div>
+          <div class="ttn-trust-item">
+            <span class="ttn-trust-num">10,000+</span>
+            <span class="ttn-trust-lbl">Inspections performed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ttn-sec ttn-light">
+      <div class="ttn-wrap">
+        <div class="ttn-head">
+          <p class="ttn-eyebrow">The real problem</p>
+          <h2>A foundation question shouldn’t be the reason your closing slips.</h2>
+          <p>
+            Most people who call TTN aren’t curious about engineering. They’re mid-transaction,
+            on a deadline, and holding an inspection report with a sentence in it that nobody
+            can explain. Here’s what usually goes wrong.
+          </p>
+        </div>
+        <div class="ttn-problem-grid">
+          <div class="ttn-problem-card">
+            <h3>The report says “consult a structural engineer”</h3>
+            <p>One line in a general inspection stalls the whole deal, and nobody in the chain is qualified to interpret it.</p>
+          </div>
+          <div class="ttn-problem-card">
+            <h3>The engineer can’t come out for three weeks</h3>
+            <p>Option periods don’t wait. A slow schedule turns a solvable question into a dead contract.</p>
+          </div>
+          <div class="ttn-problem-card">
+            <h3>The findings arrive unstamped or unclear</h3>
+            <p>A report a lender won’t accept, or a repair bid dressed up as an evaluation, costs you the round trip.</p>
+          </div>
+        </div>
+
+        <div class="ttn-figs">
+          <figure class="ttn-fig ttn-ev">
+            <img src="https://REPLACE-WITH-GHL-MEDIA-URL/slab-crack.jpg" width="1400" height="1050" loading="lazy" decoding="async"
+                 alt="Crack running across a concrete slab, tape measure laid beside it for scale.">
+            <figcaption class="ttn-fig-cap"><b>FIG. A — EVIDENCE</b><span>Differential movement, cracked slab, doors out of square</span></figcaption>
+          </figure>
+          <figure class="ttn-fig">
+            <img src="https://REPLACE-WITH-GHL-MEDIA-URL/slab-repaired.jpg" width="1400" height="1050" loading="lazy" decoding="async"
+                 alt="The same slab area after repair — smooth continuous concrete, tape measure for scale.">
+            <figcaption class="ttn-fig-cap ttn-fig-cap-res"><b>FIG. B — RESOLUTION</b><span>Repaired, releveled, and verified in writing</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <hr class="ttn-rule">
+
+    <section class="ttn-sec ttn-dark">
+      <div class="ttn-wrap">
+        <div class="ttn-head">
+          <p class="ttn-eyebrow">What we do</p>
+          <h2>Four services. Stamped by the engineer who performed the work.</h2>
+        </div>
+        <div class="ttn-svc-grid">
+          <a class="ttn-svc" href="/services/foundation-evaluations">
+            <svg class="ttn-svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M3 20h18"/><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-5h6v5"/>
+            </svg>
+            <h3>Foundation Evaluations</h3>
+            <p>Elevation survey, cause analysis, and a stamped written report for buyers, sellers, lenders, and refinances.</p>
+            <span class="ttn-svc-link">View service
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+          <a class="ttn-svc" href="/services/structural-engineering">
+            <svg class="ttn-svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M3 21h18"/><path d="M4 21V7l8-4 8 4v14"/><path d="M4 11h16M4 16h16M12 3v18"/>
+            </svg>
+            <h3>Structural Design</h3>
+            <p>New construction, renovations, and additions — framing plans and repair designs drawn to be built from.</p>
+            <span class="ttn-svc-link">View service
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+          <a class="ttn-svc" href="/services/forensic-engineering">
+            <svg class="ttn-svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/><path d="M8 11h6M11 8v6"/>
+            </svg>
+            <h3>Forensic Investigation</h3>
+            <p>Fire, storm, flood, mold, wood rot, plumbing leaks, vehicular impact, and construction defect determinations.</p>
+            <span class="ttn-svc-link">View service
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+          <a class="ttn-svc" href="/services/special-inspections">
+            <svg class="ttn-svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2h-4"/>
+              <rect x="9" y="2" width="6" height="4" rx="1"/><path d="M8 13l2.5 2.5L16 10"/>
+            </svg>
+            <h3>Special Inspections</h3>
+            <p>Pre- and post-construction phase inspections, framing and foundation sign-off, and city permit consultation.</p>
+            <span class="ttn-svc-link">View service
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ttn-sec ttn-light">
+      <div class="ttn-wrap">
+        <div class="ttn-head">
+          <p class="ttn-eyebrow">Two ways people find us</p>
+          <h2>Which one are you?</h2>
+        </div>
+        <div class="ttn-paths">
+          <div class="ttn-path">
+            <h3>Buying, selling, or refinancing</h3>
+            <p class="ttn-path-lede">You need a defensible answer fast, and you need it in writing.</p>
+            <ul>
+              <li><svg class="ttn-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Foundation evaluation during an option period</span></li>
+              <li><svg class="ttn-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Second opinion on a repair company’s findings</span></li>
+              <li><svg class="ttn-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Stamped report for a lender or underwriter</span></li>
+              <li><svg class="ttn-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Post-repair verification before closing</span></li>
+            </ul>
+            <a class="ttn-btn ttn-btn-primary" href="#ttn-contact">Talk to Tom</a>
+          </div>
+          <div class="ttn-path">
+            <h3>Building, renovating, or adding on</h3>
+            <p class="ttn-path-lede">You need drawings a contractor can build from and a city will permit.</p>
+            <ul>
+              <li><svg class="ttn-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Framing and foundation design for new builds</span></li>
+              <li><svg class="ttn-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Load-bearing wall removal and additions</span></li>
+              <li><svg class="ttn-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>City permit consultation and plan review response</span></li>
+              <li><svg class="ttn-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Commercial and multi-family special inspections</span></li>
+            </ul>
+            <a class="ttn-btn ttn-btn-primary" href="#ttn-contact">Talk to Tom</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="ttn-rule">
+
+    <section class="ttn-sec ttn-light">
+      <div class="ttn-wrap">
+        <div class="ttn-head">
+          <p class="ttn-eyebrow">What happens when you call</p>
+          <h2>Three steps. No mystery.</h2>
+        </div>
+        <div class="ttn-steps">
+          <div class="ttn-step">
+            <span class="ttn-step-n">01</span>
+            <h3>Tell us what’s going on</h3>
+            <p>Call, or send the inspection report. Tom will tell you on the phone whether you actually need an engineer — sometimes you don’t.</p>
+          </div>
+          <div class="ttn-step">
+            <span class="ttn-step-n">02</span>
+            <h3>Tom comes to the site</h3>
+            <p>The licensed engineer performs the inspection himself. Elevation readings, framing, drainage, and the full picture — not a subcontracted technician.</p>
+          </div>
+          <div class="ttn-step">
+            <span class="ttn-step-n">03</span>
+            <h3>You get it in writing, stamped</h3>
+            <p>A sealed report or design set, written to be understood by a homeowner and accepted by a lender.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ttn-sec ttn-dark">
+      <div class="ttn-wrap">
+        <div class="ttn-head">
+          <p class="ttn-eyebrow">In their words</p>
+          <h2>What clients say</h2>
+          <p>
+            Real names, real cities, real transactions — every one of these is on file.
+          </p>
+        </div>
+
+        <div class="ttn-quotes">
+          <figure class="ttn-quote">
+            <svg class="ttn-quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7H6a3 3 0 00-3 3v7h7v-7H6a1 1 0 011-1h3V7zm11 0h-4a3 3 0 00-3 3v7h7v-7h-4a1 1 0 011-1h3V7z"/></svg>
+            <blockquote>“Your quick turnaround and professionalism put our minds at ease about our foundation.”</blockquote>
+            <figcaption>
+              <span class="ttn-q-name">David Westlund</span>
+              <span class="ttn-q-meta">Seller · Carrollton, TX · 11/2018</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ttn-quote">
+            <svg class="ttn-quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7H6a3 3 0 00-3 3v7h7v-7H6a1 1 0 011-1h3V7zm11 0h-4a3 3 0 00-3 3v7h7v-7h-4a1 1 0 011-1h3V7z"/></svg>
+            <blockquote>“I do not even want to begin to imagine what would have happened if I hadn’t called you.”</blockquote>
+            <figcaption>
+              <span class="ttn-q-name">Diane Bamford</span>
+              <span class="ttn-q-meta">Homeowners’ Daughter · Cleburne, TX · 10/2015</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ttn-quote">
+            <svg class="ttn-quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7H6a3 3 0 00-3 3v7h7v-7H6a1 1 0 011-1h3V7zm11 0h-4a3 3 0 00-3 3v7h7v-7h-4a1 1 0 011-1h3V7z"/></svg>
+            <blockquote>“Tom was wonderful and scheduled another foundation evaluation.”</blockquote>
+            <figcaption>
+              <span class="ttn-q-name">Lois Lyles</span>
+              <span class="ttn-q-meta">Realtor · Dallas, TX · 12/2014</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ttn-quote">
+            <svg class="ttn-quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7H6a3 3 0 00-3 3v7h7v-7H6a1 1 0 011-1h3V7zm11 0h-4a3 3 0 00-3 3v7h7v-7h-4a1 1 0 011-1h3V7z"/></svg>
+            <blockquote>“His services exceeded my expectations in that he was punctual and very thorough.”</blockquote>
+            <figcaption>
+              <span class="ttn-q-name">Joan W. Oehlert</span>
+              <span class="ttn-q-meta">CEO, Versatile Care Inc. · Haltom City, TX · 9/2014</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ttn-quote">
+            <svg class="ttn-quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7H6a3 3 0 00-3 3v7h7v-7H6a1 1 0 011-1h3V7zm11 0h-4a3 3 0 00-3 3v7h7v-7h-4a1 1 0 011-1h3V7z"/></svg>
+            <blockquote>“The drawings are so clean and understandable. I am impressed by your work.”</blockquote>
+            <figcaption>
+              <span class="ttn-q-name">Jason Pishva</span>
+              <span class="ttn-q-meta">Contractor · Plano, TX · 12/2014</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ttn-quote">
+            <svg class="ttn-quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7H6a3 3 0 00-3 3v7h7v-7H6a1 1 0 011-1h3V7zm11 0h-4a3 3 0 00-3 3v7h7v-7h-4a1 1 0 011-1h3V7z"/></svg>
+            <blockquote>“Tom did a great job, and I was impressed how soon he finished the report.”</blockquote>
+            <figcaption>
+              <span class="ttn-q-name">Jared Vise</span>
+              <span class="ttn-q-meta">Seller · Irving, TX · 8/2014</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="ttn-quotes-more">
+          <a class="ttn-btn ttn-btn-ghost" href="/reviews">Read all 22 reviews</a>
+          <a class="ttn-btn ttn-btn-primary" href="#ttn-contact">Talk to Tom</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ttn-sec ttn-sec-slim ttn-light">
+      <div class="ttn-wrap ttn-band">
+        <div>
+          <p class="ttn-eyebrow">For Realtors &amp; Lenders</p>
+          <h2>Your client’s option period is our deadline.</h2>
+          <p>Fast scheduling, a sealed report underwriting will accept, and an engineer who picks up the phone — before the contract dies on the table.</p>
+        </div>
+        <div class="ttn-band-act">
+          <a class="ttn-btn ttn-btn-ghost" href="/real-estate-partners">Request an Engineer’s Evaluation</a>
+          <a class="ttn-phone" href="tel:+12147139900">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/>
+            </svg>
+            214-713-9900
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ttn-sec ttn-dark" style="background:#182229;">
+      <div class="ttn-wrap">
+        <div class="ttn-head">
+          <p class="ttn-eyebrow">Selected work</p>
+          <h2>Evidence, then resolution.</h2>
+          <p>The two halves of every job: what we found, and what it looks like when it’s put right.</p>
+        </div>
+
+        <div class="ttn-record">
+          <div class="ttn-pair">
+            <figure class="ttn-ev"><img src="https://REPLACE-WITH-GHL-MEDIA-URL/masonry-gap.jpg" width="1200" height="900" loading="lazy" decoding="async"
+              alt="Separated brick masonry beneath a window sill, tape measure showing the gap."></figure>
+            <p class="ttn-rec-lbl ttn-rec-ev"><b>Evidence</b><span>Separated masonry</span></p>
+            <figure><img src="https://REPLACE-WITH-GHL-MEDIA-URL/piers-installed.jpg" width="1200" height="900" loading="lazy" decoding="async"
+              alt="Steel piers installed on new concrete footings, bearing and complete."></figure>
+            <p class="ttn-rec-lbl ttn-rec-res"><b>Resolution</b><span>Installed piers</span></p>
+          </div>
+          <div class="ttn-pair">
+            <figure class="ttn-ev"><img src="https://REPLACE-WITH-GHL-MEDIA-URL/floor-before.jpg" width="1200" height="900" loading="lazy" decoding="async"
+              alt="Rough, uneven concrete floor with a spirit level lying across it."></figure>
+            <p class="ttn-rec-lbl ttn-rec-ev"><b>Evidence</b><span>Uneven floor</span></p>
+            <figure><img src="https://REPLACE-WITH-GHL-MEDIA-URL/floor-after.jpg" width="1200" height="900" loading="lazy" decoding="async"
+              alt="The same floor finished smooth and level, spirit level reading true."></figure>
+            <p class="ttn-rec-lbl ttn-rec-res"><b>Resolution</b><span>Level floor</span></p>
+          </div>
+          <div class="ttn-pair">
+            <figure class="ttn-ev"><img src="https://REPLACE-WITH-GHL-MEDIA-URL/wood-rot.jpg" width="1200" height="900" loading="lazy" decoding="async"
+              alt="Rotted sill plate and framing at a door threshold from long-term water intrusion."></figure>
+            <p class="ttn-rec-lbl ttn-rec-ev"><b>Evidence</b><span>Water damage · rot</span></p>
+            <figure><img src="https://REPLACE-WITH-GHL-MEDIA-URL/framing-complete.jpg" width="1200" height="900" loading="lazy" decoding="async"
+              alt="New interior framing complete, straight and plumb, ready for inspection sign-off."></figure>
+            <p class="ttn-rec-lbl ttn-rec-res"><b>Resolution</b><span>Framing complete</span></p>
+          </div>
+          <div class="ttn-pair">
+            <figure class="ttn-ev"><img src="https://REPLACE-WITH-GHL-MEDIA-URL/survey-mark.jpg" width="1200" height="900" loading="lazy" decoding="async"
+              alt="Brass elevation survey marker set in a concrete slab."></figure>
+            <p class="ttn-rec-lbl ttn-rec-ev"><b>Evidence</b><span>Survey mark</span></p>
+            <figure><img src="https://REPLACE-WITH-GHL-MEDIA-URL/stamped-plans.jpg" width="1200" height="900" loading="lazy" decoding="async"
+              alt="A stamped set of foundation drawings on a truck tailgate at a job site."></figure>
+            <p class="ttn-rec-lbl ttn-rec-res"><b>Resolution</b><span>Stamped drawings</span></p>
+          </div>
+        </div>
+
+        <div class="ttn-proj">
+          <article class="ttn-proj-card">
+            
+            <div class="ttn-proj-img">
+              <svg class="ttn-draft" viewBox="0 0 400 300" fill="none" aria-hidden="true">
+                <g class="ttn-draft-grid">
+                  <path d="M0 50h400M0 100h400M0 150h400M0 200h400M0 250h400"/>
+                  <path d="M50 0v300M100 0v300M150 0v300M200 0v300M250 0v300M300 0v300M350 0v300"/>
+                </g>
+                <rect x="70" y="60" width="260" height="180" class="ttn-draft-ln"/>
+                <path d="M70 150h60l25-22 30 40 28-30 25 12h92" class="ttn-draft-crack"/>
+                <g class="ttn-draft-pier">
+                  <circle cx="110" cy="100" r="7"/><circle cx="200" cy="100" r="7"/><circle cx="290" cy="100" r="7"/>
+                  <circle cx="110" cy="200" r="7"/><circle cx="200" cy="200" r="7"/><circle cx="290" cy="200" r="7"/>
+                </g>
+                <path d="M70 262h260" class="ttn-draft-dim"/>
+                <path d="M70 257v10M330 257v10" class="ttn-draft-dim"/>
+                <text x="200" y="282" class="ttn-draft-txt" text-anchor="middle">ELEVATION SURVEY · PIER LAYOUT</text>
+              </svg>
+            </div>
+            <div class="ttn-proj-body">
+              <span class="ttn-proj-tag">Foundation Repair</span>
+              <h3>Residential slab, post-tension</h3>
+              <p>Elevation survey, cause determination, and stamped pier layout for a mid-sale residence.</p>
+            </div>
+          </article>
+          <article class="ttn-proj-card">
+            
+            <div class="ttn-proj-img">
+              <svg class="ttn-draft" viewBox="0 0 400 300" fill="none" aria-hidden="true">
+                <g class="ttn-draft-grid">
+                  <path d="M0 50h400M0 100h400M0 150h400M0 200h400M0 250h400"/>
+                  <path d="M50 0v300M100 0v300M150 0v300M200 0v300M250 0v300M300 0v300M350 0v300"/>
+                </g>
+                <path d="M60 230V120l140-70 140 70v110" class="ttn-draft-ln"/>
+                <path d="M60 230h280" class="ttn-draft-ln"/>
+                <g class="ttn-draft-stud">
+                  <path d="M95 230v-92M130 230v-110M165 230v-92M200 230v-110M235 230v-92M270 230v-110M305 230v-92"/>
+                  <path d="M60 175h280"/>
+                </g>
+                <path d="M60 120l140-70 140 70" class="ttn-draft-ridge"/>
+                <path d="M60 262h280" class="ttn-draft-dim"/>
+                <path d="M60 257v10M340 257v10" class="ttn-draft-dim"/>
+                <text x="200" y="282" class="ttn-draft-txt" text-anchor="middle">FRAMING ELEVATION · SECTION A-A</text>
+              </svg>
+            </div>
+            <div class="ttn-proj-body">
+              <span class="ttn-proj-tag">New Construction</span>
+              <h3>Custom home framing design</h3>
+              <p>Foundation and framing plans through city plan review and final inspection sign-off.</p>
+            </div>
+          </article>
+          <article class="ttn-proj-card">
+            
+            <div class="ttn-proj-img">
+              <svg class="ttn-draft" viewBox="0 0 400 300" fill="none" aria-hidden="true">
+                <g class="ttn-draft-grid">
+                  <path d="M0 50h400M0 100h400M0 150h400M0 200h400M0 250h400"/>
+                  <path d="M50 0v300M100 0v300M150 0v300M200 0v300M250 0v300M300 0v300M350 0v300"/>
+                </g>
+                <path d="M70 240V80h260v160" class="ttn-draft-ln"/>
+                <path d="M70 240h260M70 120h260M70 180h260" class="ttn-draft-ln"/>
+                <g class="ttn-draft-water">
+                  <path d="M120 52v34M180 44v42M240 52v34M300 44v42"/>
+                  <path d="M116 82l4 6 4-6M176 82l4 6 4-6M236 82l4 6 4-6M296 82l4 6 4-6"/>
+                </g>
+                <path d="M90 120c22 14 30 34 22 60M150 120c-14 20-10 42 8 60" class="ttn-draft-crack"/>
+                <path d="M70 262h260" class="ttn-draft-dim"/>
+                <path d="M70 257v10M330 257v10" class="ttn-draft-dim"/>
+                <text x="200" y="282" class="ttn-draft-txt" text-anchor="middle">BUILDING SECTION · INTRUSION PATH</text>
+              </svg>
+            </div>
+            <div class="ttn-proj-body">
+              <span class="ttn-proj-tag">Commercial Forensic</span>
+              <h3>Storm and water intrusion claim</h3>
+              <p>Damage causation report for a commercial facility, prepared to withstand review.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ttn-sec ttn-light ttn-about">
+      
+      <svg class="ttn-about-seal" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+        <circle cx="150" cy="150" r="142" stroke="currentColor" stroke-width="3"/>
+        <circle cx="150" cy="150" r="124" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6"/>
+        <circle cx="150" cy="150" r="96" stroke="currentColor" stroke-width="2"/>
+        <path d="M112 180l38-62 38 62h-76z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="ttn-wrap ttn-about-in">
+        
+        <div class="ttn-about-photo">
+          <img class="ttn-about-img" src="https://REPLACE-WITH-GHL-MEDIA-URL/tom-portrait.jpg" width="1120" height="1400"
+               loading="lazy" decoding="async"
+               alt="Tam “Tom” Nguyen, P.E., crouched at a foundation wall with a level and tablet during an inspection.">
+          <svg class="ttn-photo-marks" viewBox="0 0 100 125" fill="none" aria-hidden="true">
+            <path d="M6 18V6h12M82 6h12v12M94 107v12H82M18 119H6v-12" class="ttn-photo-corner"/>
+          </svg>
+        </div>
+        <div class="ttn-about-body">
+          <p class="ttn-eyebrow">Meet the engineer</p>
+          <h2>Licensed Texas PE. 28 years. 10,000+ inspections.</h2>
+          <p class="ttn-about-cred ttn-mono">Tam “Tom” Nguyen, P.E. · Texas License No. [TBD — confirm with client]</p>
+          <p style="margin-top:var(--s4) !important;">
+            Tom has been practicing structural engineering in the Dallas–Fort Worth metroplex since
+            1998. He earned his BS in Civil Engineering with a structural emphasis from Cal State
+            Long Beach in 1997, and he is certified by the Post-Tensioning Institute as a Level 2
+            Unbonded PT Inspector.
+          </p>
+          <p>
+            What the reviews on this page keep saying, in one form or another, is that Tom showed up
+            himself, explained what he found in plain language, and got the report out fast. That is
+            the whole business. There is no intake team and no field technician — the engineer who
+            signs the report is the one who walked the property.
+          </p>
+          <ul class="ttn-creds">
+            <li><b>License</b><span>Licensed Professional Engineer, State of Texas</span></li>
+            <li><b>Certification</b><span>PTI Level 2 Unbonded Post-Tensioning Inspector</span></li>
+            <li><b>Education</b><span>BS Civil Engineering, Structural Emphasis — Cal State Long Beach, 1997</span></li>
+            <li><b>Practicing</b><span>Since 1998 — 28 years in the DFW metroplex</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr class="ttn-rule">
+
+    <section class="ttn-sec ttn-light">
+      <div class="ttn-wrap">
+        <div class="ttn-head" style="text-align:center;margin-left:auto;margin-right:auto;">
+          <p class="ttn-eyebrow" style="justify-content:center;">Before you call</p>
+          <h2>Straight answers on cost, timing, and scope.</h2>
+        </div>
+
+        <div class="ttn-faq">
+          <details>
+            <summary>What does a foundation evaluation cost in DFW?
+              <svg class="ttn-faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <div class="ttn-faq-a"><p>[PRICING — client to confirm. State a real number or a real range here; this is the single highest-value answer on the page and a vague reply undercuts the whole section.]</p></div>
+          </details>
+
+          <details>
+            <summary>How fast can you come out?
+              <svg class="ttn-faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <div class="ttn-faq-a"><p>[TURNAROUND — client to confirm. Give days, e.g. “site visit within X business days, written report within Y.” Reviews already praise the speed; put the number to it.]</p></div>
+          </details>
+
+          <details>
+            <summary>Will my lender or realtor accept your report?
+              <svg class="ttn-faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <div class="ttn-faq-a">
+              <p>Yes. Every report is sealed by a Texas-licensed Professional Engineer, which is what lenders, underwriters, and title companies are asking for when they request an engineer’s evaluation.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Do you also do the repairs?
+              <svg class="ttn-faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <div class="ttn-faq-a">
+              <p>No — and that is the point. TTN is an independent engineering firm, not a repair contractor. There is no incentive to find a problem that isn’t there. If your slab is fine, the report will say so.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>My inspector said “consult a structural engineer.” Do I actually need one?
+              <svg class="ttn-faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <div class="ttn-faq-a">
+              <p>Sometimes not. Call and describe what the report says. Tom will tell you on the phone whether it warrants a site visit — that conversation costs nothing.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>What areas do you serve?
+              <svg class="ttn-faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <div class="ttn-faq-a">
+              <p>The Dallas–Fort Worth metroplex, including Dallas, Fort Worth, Plano, Frisco, McKinney, Allen, Irving, Arlington, Garland, Carrollton, Keller, Southlake, and the surrounding communities in Dallas, Tarrant, Collin, and Denton counties.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="ttn-sec ttn-dark" id="ttn-contact">
+      <div class="ttn-wrap">
+        <div class="ttn-final-grid">
+          <div class="ttn-final-copy">
+            <p class="ttn-eyebrow">Talk to Tom</p>
+            <h2>Get a straight answer this week.</h2>
+            <p>Tell Tom what the report says. He’ll tell you whether you need an engineer — and if you do, how fast he can be there.</p>
+            <div class="ttn-final-call">
+              <a class="ttn-phone" href="tel:+12147139900">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/>
+                </svg>
+                214-713-9900
+              </a>
+            </div>
+            <p class="ttn-final-note">Tom answers the phone. Not a call center.</p>
+          </div>
+
+          <form class="ttn-form-card" method="post" action="#ttn-contact">
+            <h3>Or have Tom call you</h3>
+            <p class="ttn-form-sub">Three fields. No essay.</p>
+
+            <div class="ttn-field">
+              <label for="ttn-f-name">Name <span class="ttn-req" aria-hidden="true">*</span></label>
+              <input class="ttn-input" id="ttn-f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+
+            <div class="ttn-field">
+              <label for="ttn-f-phone">Phone <span class="ttn-req" aria-hidden="true">*</span></label>
+              <input class="ttn-input" id="ttn-f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+            </div>
+
+            <div class="ttn-field">
+              <label for="ttn-f-email">Email <span class="ttn-opt">Optional</span></label>
+              <input class="ttn-input" id="ttn-f-email" name="email" type="email" inputmode="email" autocomplete="email">
+            </div>
+
+            <div class="ttn-field">
+              <label for="ttn-f-topic">What’s going on? <span class="ttn-req" aria-hidden="true">*</span></label>
+              <select class="ttn-input" id="ttn-f-topic" name="topic" required>
+                <option value="" selected disabled>Select one</option>
+                <option>Foundation concern</option>
+                <option>New construction or addition</option>
+                <option>Forensic or damage investigation</option>
+                <option>Permit or inspection help</option>
+              </select>
+            </div>
+
+            <button class="ttn-btn ttn-btn-primary" type="submit">Talk to Tom</button>
+            <p class="ttn-callback">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              We call back within one business day.
+            </p>
+
+            <div class="ttn-form-proof">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7H6a3 3 0 00-3 3v7h7v-7H6a1 1 0 011-1h3V7zm11 0h-4a3 3 0 00-3 3v7h7v-7h-4a1 1 0 011-1h3V7z"/></svg>
+              <p>“Getting to our home and conducting the evaluation within 24 hours.” — <b>David Westlund</b>, Seller · Carrollton, TX</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="ttn-footer">
+    <div class="ttn-wrap">
+      <div class="ttn-foot-grid">
+        <div>
+          <a class="ttn-logo" href="/" style="margin-bottom:var(--s3);">
+            <svg class="ttn-logo-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <circle cx="22" cy="22" r="20.5" stroke="#B08D4F" stroke-width="1.5"/>
+              <circle cx="22" cy="22" r="16" stroke="#B08D4F" stroke-width="1" stroke-dasharray="3 3"/>
+              <path d="M14 27l8-13 8 13H14z" stroke="#F2EFE7" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M17.5 27h9" stroke="#F2EFE7" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span>
+              <span class="ttn-logo-txt">TTN ENGINEERING</span><br>
+              <span class="ttn-logo-sub">Structural &amp; Forensic · PLLC</span>
+            </span>
+          </a>
+          <p style="max-width:38ch;">
+            Structural and forensic engineering for the Dallas–Fort Worth metroplex.
+            Licensed Texas Professional Engineer since 1998.
+          </p>
+          
+          <div class="ttn-foot-seal">
+            <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <circle cx="22" cy="22" r="20.5" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="22" cy="22" r="16" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+              <path d="M14 27l8-13 8 13H14z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+            <p style="font-size:13px;">
+              Licensed Texas P.E. · PTI Level 2 Certified<br>
+              <a href="https://pels.texas.gov/lictoolkit/licenseesearch.html" rel="noopener">Verify license with TBPELS</a>
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <span class="ttn-foot-h">Services</span>
+          <ul class="ttn-foot-links">
+            <li><a href="/services/foundation-evaluations">Foundation Evaluations</a></li>
+            <li><a href="/services/structural-engineering">Structural Engineering</a></li>
+            <li><a href="/services/forensic-engineering">Forensic Investigation</a></li>
+            <li><a href="/services/special-inspections">Special Inspections</a></li>
+            <li><a href="/real-estate-partners">For Realtors &amp; Lenders</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="ttn-foot-h">Contact</span>
+          <ul class="ttn-foot-links">
+            <li><a class="ttn-mono" href="tel:+12147139900">214-713-9900</a></li>
+            <li><a href="#ttn-contact">Talk to Tom</a></li>
+          </ul>
+          <span class="ttn-foot-h" style="margin-top:var(--s4) !important;">Service Area</span>
+          <p style="font-size:14px;">
+            Dallas, Tarrant, Collin, and Denton counties — including Dallas, Fort Worth,
+            Plano, Frisco, McKinney, Irving, Arlington, and Carrollton.
+          </p>
+        </div>
+      </div>
+
+      <div class="ttn-foot-bottom">
+        <p>&copy; 2026 TTN Engineering, PLLC. All rights reserved.</p>
+        <p><a href="/privacy">Privacy Policy</a> &nbsp;·&nbsp; <a href="/terms">Terms of Use</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="ttn-sticky" id="ttn-sticky">
+    <a class="ttn-phone" href="tel:+12147139900">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/>
+      </svg>
+      214-713-9900
+    </a>
+    <a class="ttn-btn ttn-btn-primary" href="#ttn-contact">Talk to Tom</a>
+  </div>
+
+</div>
+
+<script>
+/* GHL-safe: sibling of the markup, never nested inside a div.
+   Core UX needs no JS — mobile nav is a checkbox, FAQ is native <details>,
+   the sticky bar is CSS. This only (1) closes the mobile nav after a tap and
+   (2) hides the sticky bar while the form section is on screen. It waits for
+   GHL's hydrationDone, with a DOMContentLoaded fallback as a safety net for
+   contexts where that event never fires. */
+(function () {
+  var done = false;
+  function initTTN() {
+    if (done) return;
+    done = true;
+
+    var toggle = document.getElementById('ttn-nav-toggle');
+    var nav = document.querySelector('.ttn-page .ttn-mobilenav');
+    if (toggle && nav) {
+      nav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) toggle.checked = false;
+      });
+    }
+
+    var sticky = document.getElementById('ttn-sticky');
+    var contact = document.getElementById('ttn-contact');
+    if (sticky && contact && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        sticky.classList.toggle('ttn-sticky-hide', entries[0].isIntersecting);
+      }, { threshold: 0.12 }).observe(contact);
+    }
+
+    /* Scroll reveal — progressive enhancement only. Elements above the fold at
+       init are left untouched so late init (GHL hydration) can't blink content. */
+    if ('IntersectionObserver' in window) {
+      var rvEls = document.querySelectorAll(
+        '.ttn-page .ttn-head, .ttn-page .ttn-problem-card, .ttn-page .ttn-fig, ' +
+        '.ttn-page .ttn-svc, .ttn-page .ttn-path, .ttn-page .ttn-step, ' +
+        '.ttn-page .ttn-quote, .ttn-page .ttn-pair, .ttn-page .ttn-proj-card, ' +
+        '.ttn-page .ttn-form-card'
+      );
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('ttn-in'); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      var vh = window.innerHeight || 800;
+      rvEls.forEach(function (el, i) {
+        if (el.getBoundingClientRect().top < vh * 0.85) return;
+        el.classList.add('ttn-rv');
+        el.style.transitionDelay = (i % 3) * 70 + 'ms';
+        io.observe(el);
+      });
+    }
+  }
+  document.addEventListener('hydrationDone', initTTN);
+  if (document.readyState !== 'loading') { initTTN(); }
+  else { document.addEventListener('DOMContentLoaded', initTTN); }
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "TTN Engineering, PLLC",
+  "url": "https://www.ttnengineering.com",
+  "telephone": "+1-214-713-9900",
+  "description": "Licensed structural and forensic engineering firm serving the Dallas–Fort Worth metroplex since 1998. Foundation evaluations, structural design, forensic investigation, and special inspections.",
+  "areaServed": ["Dallas County, TX", "Tarrant County, TX", "Collin County, TX", "Denton County, TX"],
+  "foundingDate": "1998",
+  "founder": {
+    "@type": "Person",
+    "name": "Tam Nguyen, P.E.",
+    "jobTitle": "Licensed Professional Engineer",
+    "alumniOf": "California State University, Long Beach"
+  },
+  "knowsAbout": ["Foundation evaluation", "Structural engineering", "Forensic engineering", "Post-tension slab inspection", "Special inspections"]
+}
+</script>

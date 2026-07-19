@@ -1,0 +1,20 @@
+.DS_Store
+
+# QA / screenshot scratch output — not part of the live site
+assets/desk.png
+assets/foot.png
+assets/low.png
+assets/low2.png
+assets/low3.png
+assets/m375.png
+assets/photo-final.png
+assets/probe375.png
+assets/proj.png
+assets/shot-1440.png
+assets/shot-375.png
+assets/shot-768.png
+assets/shot-full.png
+assets/true375-a.png
+assets/v2-*.png
+assets/v3-*.png
+assets/el-*.png
